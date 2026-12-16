@@ -1,13 +1,5 @@
 #!/usr/bin/env bash
-# Auditoria con Trivy: imagenes construidas + configuracion (Dockerfile / compose)
-set -u
-mkdir -p reports
-
-for img in practica-app:1.0 nginxinc/nginx-unprivileged:1.27-alpine postgres:16-alpine; do
-  name=$(echo "$img" | tr '/:' '__')
-  echo "=== Escaneando $img ==="
-  trivy image --severity HIGH,CRITICAL --ignore-unfixed "$img" | tee "reports/trivy_${name}.txt"
+# Escaneo de las tres imagenes con Trivy (solo HIGH y CRITICAL)
+for img in nginxinc/nginx-unprivileged:1.27-alpine postgres:16-alpine practica-app:1.0; do
+  docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --severity HIGH,CRITICAL --table-mode summary "$img"
 done
-
-echo "=== Escaneando configuracion (Dockerfile y compose) ==="
-trivy config . | tee reports/trivy_config.txt

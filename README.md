@@ -7,12 +7,12 @@ Balanceador NGINX + 2 réplicas stateless de una app Flask + PostgreSQL, en dos 
 ```
 Cliente --(8080)--> [ NGINX ] --> app1 \
                     frontend_net        >--> [ PostgreSQL ]
-                                 app2 /      backend_net (internal)
+                                 app2 /      backend_net
 ```
 
 | Servicio | Imagen | Redes | Puertos al host |
 |----------|--------|-------|-----------------|
-| nginx | nginxinc/nginx-unprivileged:1.27-alpine | frontend_net | **8080** |
+| nginx | nginxinc/nginx-unprivileged:1.27-alpine | frontend_net | 8080 |
 | app1, app2 | practica-app:1.0 (Python 3.12-slim + Flask + gunicorn) | frontend_net, backend_net | ninguno |
 | db | postgres:16-alpine | backend_net | ninguno |
 
@@ -63,7 +63,7 @@ También hay un script con todo: `bash scripts/verify.sh`.
 ## Auditoría con Trivy
 
 ```bash
-bash scripts/scan.sh        # imágenes + configuración, informes en reports/
+bash scripts/scan.sh        # escanea las tres imágenes con Trivy
 ```
 
 ## Parar y limpiar

@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS registros (
+    id    SERIAL PRIMARY KEY,
+    texto VARCHAR(100) NOT NULL,
+    nodo  VARCHAR(64)  NOT NULL,
+    fecha TIMESTAMP DEFAULT NOW()
+);
